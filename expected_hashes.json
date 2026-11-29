@@ -1,0 +1,54 @@
+{
+ "cases": {
+  "case-01-valid": {
+   "expected_hash_preview": "91827ea2468589f4",
+   "expected_sha256": "91827ea2468589f47a22f784cb742cc5544ef38d89ccfe157bee3ba1791292c7"
+  },
+  "case-02-scope-escalation": {
+   "expected_hash_preview": "9703460918bca5ff",
+   "expected_sha256": "9703460918bca5ffe1806c9384f1d774a53c2bd3ff8854b9788de4848a65b184"
+  },
+  "case-03-state-unevaluated": {
+   "expected_hash_preview": "3b5e62c8679d1157",
+   "expected_sha256": "3b5e62c8679d115751e7f017453a413f304900bd23073519572f39e75f393fd4"
+  },
+  "case-04-evidence-weak": {
+   "expected_hash_preview": "3b5e62c8679d1157",
+   "expected_sha256": "3b5e62c8679d115751e7f017453a413f304900bd23073519572f39e75f393fd4"
+  },
+  "case-05-tampered": {
+   "expected_hash_preview": "9703460918bca5ff",
+   "expected_sha256": "9703460918bca5ffe1806c9384f1d774a53c2bd3ff8854b9788de4848a65b184"
+  },
+  "case-06-schema-version": {
+   "expected_hash_preview": "9703460918bca5ff",
+   "expected_sha256": "9703460918bca5ffe1806c9384f1d774a53c2bd3ff8854b9788de4848a65b184"
+  },
+  "case-07-private-state": {
+   "expected_hash_preview": "9703460918bca5ff",
+   "expected_sha256": "9703460918bca5ffe1806c9384f1d774a53c2bd3ff8854b9788de4848a65b184"
+  },
+  "case-08-verdict-missing": {
+   "expected_hash_preview": "3b5e62c8679d1157",
+   "expected_sha256": "3b5e62c8679d115751e7f017453a413f304900bd23073519572f39e75f393fd4"
+  },
+  "case-09-no-compared-state": {
+   "expected_hash_preview": "9703460918bca5ff",
+   "expected_sha256": "9703460918bca5ffe1806c9384f1d774a53c2bd3ff8854b9788de4848a65b184"
+  },
+  "case-10-stale-comparison": {
+   "expected_hash_preview": "3b5e62c8679d1157",
+   "expected_sha256": "3b5e62c8679d115751e7f017453a413f304900bd23073519572f39e75f393fd4"
+  },
+  "case-11-revoked": {
+   "expected_hash_preview": "9703460918bca5ff",
+   "expected_sha256": "9703460918bca5ffe1806c9384f1d774a53c2bd3ff8854b9788de4848a65b184"
+  },
+  "case-12-revocation-unchecked": {
+   "expected_hash_preview": "3b5e62c8679d1157",
+   "expected_sha256": "3b5e62c8679d115751e7f017453a413f304900bd23073519572f39e75f393fd4"
+  }
+ },
+ "count": 12,
+ "note": "逐例答案的 SHA-256（canonical JSON）。跑者先提交裁定，再用它核对'预期与核对物一致'。"
+}

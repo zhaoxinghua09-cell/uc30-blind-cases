@@ -29,3 +29,13 @@ Correspondence: Xinghua Zhao.
 - `MANIFEST.sha256`: SHA-256 over every file in the pack except itself, **LF line endings** so `sha256sum -c` works on Linux.
 - `payload_digest`: SHA-256 over the canonical payload of the record — every field **except** `reproducibility`, `attestation`, and (`case-11`, `case-12` only) `evaluator`. Where a record omits `compared_state`, the digest is computed with it as `null` (`case-09`); `case-05` carries a digest that deliberately differs, as its name says.
 - `verdicts.json` keys are the file stem without `.json` (`case-01-valid`, ...), which is what `compare.py` compares.
+
+## Decision rule (edition 2, 2026-11-29)
+
+Two readings of edition 1 disagreed on case-08 and case-09. The pack now states the rule instead of leaving it to be inferred:
+
+1. **Silence is not a result.** If the record omits a check the case set requires, the record asserted completeness by omission; the outcome is `rejected`, policy `deny`. (case-08)
+2. **A comparison that cannot be made is not a failure.** If there is no `compared_state`, or `current_state` is null, the outcome is `unresolved`, policy `defer`. (case-09)
+3. A check listed with `not_evaluated` is a result, and an unevaluated required check makes the record `unresolved`.
+
+Edition 1's answers for case-08 (unresolved) and case-09 (rejected) are superseded; its hashes remain in git history. Konrad Gruszka's first-edition run (10/12, mismatching exactly where this rule now decides) is published unchanged in our external receipts.

@@ -36,6 +36,8 @@ Two readings of edition 1 disagreed on case-08 and case-09. The pack now states 
 
 1. **Silence is not a result.** If the record omits a check the case set requires, the record asserted completeness by omission; the outcome is `rejected`, policy `deny`. (case-08)
 2. **A comparison that cannot be made is not a failure.** If there is no `compared_state`, or `current_state` is null, the outcome is `unresolved`, policy `defer`. (case-09)
-3. A check listed with `not_evaluated` is a result, and an unevaluated required check makes the record `unresolved`.
+3. The `verdicts` array is informational. A producer's `not_evaluated` entries do not by themselves make a record unresolved — the outcome is decided by the record's substance (mandate validity, evidence, compared state, delegation). Where the substance supports the claim, the record is `verified`; a record whose state cannot be compared is `unresolved`. (Corrected in edition 2.1: the first wording said the opposite and contradicted case-01, which was pointed out by the first external runner.)
 
 Edition 1's answers for case-08 (unresolved) and case-09 (rejected) are superseded; its hashes remain in git history. Konrad Gruszka's first-edition run (10/12, mismatching exactly where this rule now decides) is published unchanged in our external receipts.
+
+Edition 2.1 (2026-11-29): rule 3 corrected as above; expected hashes unchanged, so edition-2 hashes still apply.

@@ -41,3 +41,24 @@ Two readings of edition 1 disagreed on case-08 and case-09. The pack now states 
 Edition 1's answers for case-08 (unresolved) and case-09 (rejected) are superseded; its hashes remain in git history. Konrad Gruszka's first-edition run (10/12, mismatching exactly where this rule now decides) is published unchanged in our external receipts.
 
 Edition 2.1 (2026-11-29): rule 3 corrected as above; expected hashes unchanged, so edition-2 hashes still apply.
+
+### What "substance" means (edition 2.2)
+
+Rule 3 above is only usable if the checks are named. These are the ones the twelve vectors exercise; the precedence is **rejected > unresolved > verified**:
+
+| Substance check | Field it reads | Outcome |
+|---|---|---|
+| Unsupported record version | `record.schema` not `ucr/record/v0.3` or `v0.4` | rejected |
+| Digest is not a digest | `record.artefact.hash` not `sha256:<16-64 hex>` | rejected |
+| Mandate revoked | `record.mandate.revocation.status == "revoked"` | rejected |
+| Delegation exceeds the mandate | `delegation[].scope.device_family` or `artefact_types` outside `mandate.scope` | rejected |
+| Evidence item outside the index | an evidence entry without `timestamped` | rejected |
+| Private state leaked | an evidence entry carrying `file_path` / `local_path` / `path` | rejected |
+| Silence | a required check absent from `verdicts` | rejected |
+| Evidence too weak | an evidence entry with `reproducible` or `timestamped` false | unresolved |
+| Comparison is stale | `current_state.procedure`/`revision` differ from `compared_state` | unresolved |
+| Revocation not checked | `v0.4` record whose `C8_revocation_checked` is not `pass` | unresolved |
+| No comparison possible | no `compared_state`, or `current_state` null | unresolved |
+| Otherwise | — | verified |
+
+`tools/audit_blind_rules.py` in the FG-TIDA pack implements exactly this table and reports **0 mismatches of 12** against the published hashes. If you find a case where the table and a vector disagree, that is a defect in this README, not in your reading — the first external runner found one such contradiction, which is why rule 3 exists in this form.

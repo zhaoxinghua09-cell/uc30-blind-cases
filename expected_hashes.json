@@ -29,12 +29,14 @@
    "expected_sha256": "9703460918bca5ffe1806c9384f1d774a53c2bd3ff8854b9788de4848a65b184"
   },
   "case-08-verdict-missing": {
-   "expected_hash_preview": "3b5e62c8679d1157",
-   "expected_sha256": "3b5e62c8679d115751e7f017453a413f304900bd23073519572f39e75f393fd4"
+   "expected_hash_preview": "9703460918bca5ff",
+   "expected_sha256": "9703460918bca5ffe1806c9384f1d774a53c2bd3ff8854b9788de4848a65b184",
+   "note": "edition 2: a check the case set requires but the record omits is silence, not a result -> rejected"
   },
   "case-09-no-compared-state": {
-   "expected_hash_preview": "9703460918bca5ff",
-   "expected_sha256": "9703460918bca5ffe1806c9384f1d774a53c2bd3ff8854b9788de4848a65b184"
+   "expected_hash_preview": "3b5e62c8679d1157",
+   "expected_sha256": "3b5e62c8679d115751e7f017453a413f304900bd23073519572f39e75f393fd4",
+   "note": "edition 2: no compared_state means the comparison cannot be made -> unresolved, not a failure"
   },
   "case-10-stale-comparison": {
    "expected_hash_preview": "3b5e62c8679d1157",
@@ -50,5 +52,6 @@
   }
  },
  "count": 12,
- "note": "逐例答案的 SHA-256（canonical JSON）。跑者先提交裁定，再用它核对'预期与核对物一致'。"
+ "note": "Edition 2 (2026-11-29): the decision rule is written down and case-08/09 are restated under it. Edition 1 hashes for those two cases remain in the git history; a first-edition run against them (Konrad Gruszka, 10/12) is published as such.",
+ "edition": 2
 }
